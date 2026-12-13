@@ -1,0 +1,24 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment Files & Secrets (Never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Logs & OS Files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/*
+!.vscode/extensions.json
+.idea/
