@@ -45,7 +45,19 @@ jobs:
           VITE_GTM_CONTAINER_ID: ${{ secrets.VITE_GTM_CONTAINER_ID }}
           VITE_GOOGLE_ADS_CONVERSION_ID: ${{ secrets.VITE_GOOGLE_ADS_CONVERSION_ID }}
           VITE_GOOGLE_ADS_BOOKING_LABEL: ${{ secrets.VITE_GOOGLE_ADS_BOOKING_LABEL }}
-        run: npm run build
+        run: |
+          echo "Detected Pages origin: ${{ steps.pages.outputs.origin }}"
+          echo "Detected Pages base_path: '${{ steps.pages.outputs.base_path }}'"
+          echo "Using VITE_BASE_PATH: $VITE_BASE_PATH"
+          npm run build
+
+      - name: Verify built asset paths and SPA fallback
+        run: |
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          ls -la dist/assets
+          grep -E "(href|src)=\"" dist/index.html
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

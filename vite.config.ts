@@ -63,8 +63,8 @@ function githubPagesSpaFallback(base: string): Plugin {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '');
-  const base = normalizeBasePath(env.VITE_BASE_PATH);
+  const env = loadEnv(mode, '.', 'VITE_');
+  const base = normalizeBasePath(env.VITE_BASE_PATH || '/');
 
   return {
     base,
